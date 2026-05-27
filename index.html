@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid ul Adha Mubarak</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:url('bg.jpg');
+background-size:cover;
+background-position:center;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow:hidden;
+}
+
+.container{
+width:100%;
+max-width:420px;
+background:rgba(0,0,0,0.75);
+border:2px solid gold;
+border-radius:25px;
+padding:25px;
+box-shadow:0 0 25px gold;
+text-align:center;
+color:white;
+backdrop-filter:blur(6px);
+}
+
+h1{
+color:gold;
+margin-bottom:20px;
+font-size:32px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+font-size:16px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:18px;
+border:none;
+border-radius:12px;
+background:gold;
+color:black;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+background:white;
+}
+
+#page2{
+display:none;
+}
+
+.profile{
+width:180px;
+height:180px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid gold;
+box-shadow:0 0 20px gold;
+margin-bottom:20px;
+}
+
+.wish{
+font-size:19px;
+line-height:1.9;
+margin-top:15px;
+}
+
+.name{
+font-size:30px;
+color:gold;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.copy-btn{
+margin-top:12px;
+background:white;
+}
+
+.music-btn{
+margin-top:12px;
+}
+
+.footer{
+margin-top:25px;
+color:gold;
+font-size:15px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="container" id="page1">
+
+<h1>Eid ul Adha Mubarak 🌙</h1>
+
+<input type="text" id="name" placeholder="Enter Friend Name">
+
+<input type="file" id="image" accept="image/*">
+
+<button onclick="createWish()">Create Eid Wish</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="container" id="page2">
+
+<img id="profile" class="profile">
+
+<div class="name" id="showName"></div>
+
+<div class="wish">
+
+🌙 Eid ul Adha Mubarak 🌙
+
+<br><br>
+
+Allah apki zindagi ko
+khushiyon,
+rehmaton aur barkaton se bhar de 🤲✨
+
+<br><br>
+
+Aaj ka ye mubarak din
+apke liye sukoon,
+mohabbat aur endless happiness lekar aaye ❤️
+
+<br><br>
+
+May Allah accept all your duas,
+forgive your sins,
+and bless you with peace,
+success and strong Imaan forever 🤍
+
+<br><br>
+
+🐐 Eid Mubarak 🐐
+
+</div>
+
+<button class="music-btn" onclick="playMusic()">
+🔊 Play Music
+</button>
+
+<button class="copy-btn" onclick="copyLink()">
+🔗 Copy Page Link
+</button>
+
+<div class="footer">
+✨ Eid Wishes ✨
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+</div>
+
+<script>
+
+function createWish(){
+
+let name = document.getElementById("name").value;
+
+let image = document.getElementById("image").files[0];
+
+if(name == "" || !image){
+
+alert("Please Enter Name And Upload Image");
+
+return;
+
+}
+
+let reader = new FileReader();
+
+reader.onload = function(e){
+
+localStorage.setItem("eidImage", e.target.result);
+
+let url =
+window.location.origin +
+window.location.pathname +
+"?name=" + encodeURIComponent(name);
+
+window.location.href = url;
+
+}
+
+reader.readAsDataURL(image);
+
+}
+
+window.onload = function(){
+
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+
+const image = localStorage.getItem("eidImage");
+
+if(name && image){
+
+document.getElementById("page1").style.display = "none";
+
+document.getElementById("page2").style.display = "block";
+
+document.getElementById("showName").innerText = name;
+
+document.getElementById("profile").src = image;
+
+}
+
+}
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+
+function copyLink(){
+
+navigator.clipboard.writeText(window.location.href);
+
+alert("Link Copied ✅");
+
+}
+
+</script>
+
+</body>
+</html>
